@@ -1,0 +1,5 @@
+print("Ahoj")       vypíše text
+input("Jméno: ")    počká na odpověď
+len("Ahoj")         spočítá znaky
+round(3.14159, 2)   zaokrouhlí
+randrange(1, 7)     hodí kostkou

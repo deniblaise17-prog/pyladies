@@ -1,0 +1,1 @@
+len("Ahoj")         # spočíta znaky

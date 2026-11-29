@@ -1,0 +1,1 @@
+print("Řekla \"ahoj\" a odešla.")v

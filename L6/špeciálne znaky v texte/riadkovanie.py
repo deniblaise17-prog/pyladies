@@ -1,0 +1,1 @@
+print('Deni Blaise\nHlavní 32\nPanenské Břežany\n250 90')
