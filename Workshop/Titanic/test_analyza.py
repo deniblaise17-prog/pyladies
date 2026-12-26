@@ -30,3 +30,17 @@ def test_meno_prveho_pasaziera():
 #Po spustení v paneli Testing budú funkcie červené a v hláške bude vypísané:
 # "AttributeError: module 'analyza' has no attribute 'nacitaj_pasazierov'., pretože testy popisujú funkciu, ktorá 
 #  ešte neexistuje. Napíš ju tak, aby testy boli zelené."
+
+#KROK 2:
+def test_cislo():
+    assert analyza.je_cislo("22") == 22
+
+def test_prazdny_text():
+    assert analyza.je_cislo("") is None
+
+def test_uprav_hodnoty_pre_pasaziera():
+    riadok = {"Survived": "1", "Pclass": "3", "SibSp": "1", "Parch": "0", "Fare": "7.25", "Age": ""}
+    pasazer = analyza.uprav_hodnoty_pre_pasaziera(riadok)
+    assert pasazer["Survived"] == 1
+    assert pasazer["Fare"] == 7.25
+    assert pasazer["Age"] is None

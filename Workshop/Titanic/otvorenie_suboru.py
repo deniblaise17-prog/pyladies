@@ -1,3 +1,15 @@
+#Na konci tohot kroku program načíta dáta a ukáže, čo v nich je:
+
+#Počet pasažierov: ???
+#Stĺpce: ['PassengerId', 'Survived', 'Pclass', ...]
+#{'PassengerId': '1', 'Survived': '0', 'Pclass': '3', ...}
+#Otázniky v ukáźkach nahradíme číslom, které dostaneme. Odpovede v zadaní nie sú, zistíme ich z dát.
+
+#"CSV" je tabuľka uložená v textovom súbore. Otvor si "Titanic-Dataset.csv" vo VS Code: 
+#v prvom riadku sú názvy stĺpcov a v každom ďaľšom riadku je jeden pasažér.
+
+#Python vie takýto súbor prečítať modulom "csv", ktorý je jeho súčasťou, takže nic neinštalujeme:
+
 import csv
 
 from analyza import SUBOR

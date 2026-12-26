@@ -25,10 +25,22 @@ print(f"Počet pasažierov: {len(pasazieri)}")
 
 #Názvy stĺpcov: 
 #Kľúče slovníku ako zoznam získáš takto: list(pasazieri[0]).
-print(f"Názvy stĺpcov: {list(pasazieri[0].keys())}")
+# print(f"Názvy stĺpcov: {list(pasazieri[0].keys())}") Odstránime v KROKU 2
 
 #Meno prvého pasažiera.
-print(f"Prvý pasažier: {pasazieri[0]}")
+#print(f"Prvý pasažier: {pasazieri[0]}") Odstránime v KROKU 2
 
 #Aj čísla sú v úvodzovkách. Z CSV prijmeme všetko ako text.
 
+#KROK 2:
+import analyza
+#Výpisy stĺpcov a prvého pasažiera z KROKU 1 už môžete zmazať, splnil svoj účel.
+#Výpisy píšeš do sprava.py.
+
+#Vypíš počet pasažierov a to, u koľkých z nich nepoznáme vek. 
+#Vek budeme za chvíľu potrebovať, poznač ho do poznamky.md.
+
+pasazieri = analyza.uprav_hodnoty_pasazierov(pasazieri)
+
+print(f"Počet pasažierov: {len(pasazieri)}")
+print(f"Počet pasažierov bez známeho veku: {len([p for p in pasazieri if p['Age'] is None])}")
