@@ -1,3 +1,4 @@
+#KROK 1:
 #Na konci tohot kroku program načíta dáta a ukáže, čo v nich je:
 
 #Počet pasažierov: ???
@@ -20,4 +21,13 @@ with open(SUBOR, encoding="utf-8") as f: #SUBOR je cesta k dátam a je pripraven
 #SUBOR je cesta k dátam, je pripravená v analyza.py.
 #"open" otvorí súbor a "with" se postará o tom, aby sa zase zavrel.
 #"csv.DictReader" číta súbor riadok po riadku a z každého riadku spraví slovník, kde kľúčom sú názvy stĺpcov.
-#list z toho spraví zoznam
+#list z toho spraví zoznam.
+
+#KROK 3:
+#Na konci tohTO kroku budeme vidieť, koľkoroční ľudia na Titaniku cestovali:
+#priemerný vek: ??
+#vek najstaršieho pasažiera: ??
+#vek najmladšieho pasažiera:
+
+
+

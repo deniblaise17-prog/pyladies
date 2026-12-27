@@ -44,3 +44,27 @@ def test_uprav_hodnoty_pre_pasaziera():
     assert pasazer["Survived"] == 1
     assert pasazer["Fare"] == 7.25
     assert pasazer["Age"] is None
+
+#KROK 3:
+def ukazka():
+    # Päť vymyslených pasažierov. V malom zozname ide spočítať výsledok z hlavy.
+    # Každý test si zavolá ukazka() a dostane vlastný nový zoznam.
+    return [
+        {"Name": "Nováková, Mrs. Anna", "Sex": "female", "Pclass": 1, "Age": 30.0, "Survived": 1, "SibSp": 1, "Parch": 0, "Fare": 80.0, "Embarked": "S"},
+        {"Name": "Novák, Mr. Jan", "Sex": "male", "Pclass": 1, "Age": 35.0, "Survived": 0, "SibSp": 1, "Parch": 0, "Fare": 80.0, "Embarked": "S"},
+        {"Name": "Svoboda, Master. Petr", "Sex": "male", "Pclass": 3, "Age": 8.0, "Survived": 1, "SibSp": 0, "Parch": 1, "Fare": 10.0, "Embarked": "C"},
+        {"Name": "Dvořák, Mr. Karel", "Sex": "male", "Pclass": 3, "Age": None, "Survived": 0, "SibSp": 0, "Parch": 0, "Fare": 0.0, "Embarked": "Q"},
+        {"Name": "Černá, Miss. Eva", "Sex": "female", "Pclass": 3, "Age": 70.0, "Survived": 1, "SibSp": 0, "Parch": 0, "Fare": 10.0, "Embarked": "C"},
+    ]
+
+def test_prumerny_vek_pocita_jen_znamy_vek():
+    assert analyza.priemerny_vek_pasazierov(ukazka()) == 35.75
+
+def test_prumerny_vek_kdyz_vek_nikdo_nema():
+    assert analyza.priemerny_vek_pasazierov([{"Age": None}]) is None
+
+def test_nejstarsi():
+    assert analyza.najstarsi_pasazier(ukazka())["Name"] == "Černá, Miss. Eva"
+
+def test_nejmladsi():
+    assert analyza.najmladsi_pasazier(ukazka())["Name"] == "Svoboda, Master. Petr"

@@ -8,10 +8,7 @@
 ## Krok 2 – Čo chýba v dátach?
 - 
 ## Krok 3 – Kdo byl na palubě?
-
-Můj odhad:
-Výsledek:
-Co mě překvapilo:
+Najmladší pasažier mal 5 mesiacov.
 
 ## Krok 4 – Kolik stál lístek?
 

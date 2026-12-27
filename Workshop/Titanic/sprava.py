@@ -44,3 +44,10 @@ pasazieri = analyza.uprav_hodnoty_pasazierov(pasazieri)
 
 print(f"Počet pasažierov: {len(pasazieri)}")
 print(f"Počet pasažierov bez známeho veku: {len([p for p in pasazieri if p['Age'] is None])}")
+
+#KROK 3:
+#Vypíš priemerný vek pasažierov s presnosťou na jedno desatinné miesto.
+#Vypíš meno a vek najstaršieho a najmladšieho pasažéra.
+print(f"Priemerný vek: {analyza.priemerny_vek_pasazierov(pasazieri):.1f}")
+print(f"Najstarší pasažier: {analyza.najstarsi_pasazier(pasazieri)['Name']} ({analyza.najstarsi_pasazier(pasazieri)['Age']} rokov)")
+print(f"Najmladší pasažier: {analyza.najmladsi_pasazier(pasazieri)['Name']} ({analyza.najmladsi_pasazier(pasazieri)['Age']} rokov)")

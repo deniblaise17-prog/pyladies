@@ -1,0 +1,7 @@
+Spusť soubor (Run). Výsledek je špatný. Najdi chybu debuggerem.
+
+Na pozvánku na oslavu odpovídají rodiny, kolik jich přijde. Pár odpovědí je nesmysl a ty program přeskočí. Má vypsat:
+
+Odpověď 'nevím' přeskakuji. Odpověď '' přeskakuji. Přijde 8 lidí.
+
+Nic nespadne a hlášky o přeskočení sedí, jen lidí vyjde víc. Dej breakpoint na řádek celkem += pocet a spusť debugger. Mačkej Continue a v panelu Variables sleduj odpoved, pocet a celkem. Co je v pocet v kole, kdy je odpověď 'nevím'? Odkud se tam vzalo?z

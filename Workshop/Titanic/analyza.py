@@ -55,6 +55,30 @@ def uprav_hodnoty_pre_pasaziera(riadok):
 def uprav_hodnoty_pasazierov(riadky):
     return [uprav_hodnoty_pre_pasaziera(riadok) for riadok in riadky]
 
+#KROK 3:
+#Funkcia vráti priemerný vek pasažierov so známym vekom.
+#Ak by sme nepoznali vek žiadneho pasažiera, vráti "None".
+def priemerny_vek_pasazierov(riadky):
+    veky = [riadok["Age"] for riadok in riadky if riadok["Age"] is not None]
+    if not veky:
+        return None
+    return sum(veky) / len(veky)
 
-# "Age" převeď funkciou "je_cislo".
-# Kópiu slovníku dostaneš takto: "riadok.copy()". Pôvodný riadok sa nezmení.
+#Funkcia nájde pasažiera s najvyšším vekom a vráti o ňom celý záznam (slovník).
+#Ak by sme nepoznali vek žiadneho pasažiera, vráti "None".
+def najstarsi_pasazier(riadky):
+    riadky_s_vekom = [riadok for riadok in riadky if riadok["Age"] is not None]
+    if not riadky_s_vekom:
+        return None
+    return max(riadky_s_vekom, key=lambda x: x["Age"])
+#"key=" udáva funkcii "max", podľa čoho má porovnávať (podľa veku)
+#"lambda x: x["Age"]" je funkcia, ktorá vezme pasažiera "x" a vráti jeho vek.
+
+#Funkcia nájde pasažiera s najnižším vekom a vráti o ňom celý záznam (slovník).
+#Ak by sme nepoznali vek žiadneho pasažiera, vráti "None".
+def najmladsi_pasazier(riadky):
+    riadky_s_vekom = [riadok for riadok in riadky if riadok["Age"] is not None]
+    if not riadky_s_vekom:
+        return None
+    return min(riadky_s_vekom, key=lambda x: x["Age"])
+
