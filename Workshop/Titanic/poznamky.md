@@ -11,10 +11,9 @@
 Najmladší pasažier mal 5 mesiacov.
 
 ## Krok 4 – Kolik stál lístek?
-
-Můj odhad:
-Výsledek:
-Co mě překvapilo:
+Čislo lísta Pc je rovnaké, pretože na jeden lístok cestovali 3 ľudia. Stĺpec "Fare" udáva cenu celého lístka, nie cenu za osobu.
+Pri každom, kto naň cestoval, je preto zapísaná tá istá suma: 512.33£ sa platilo spolu, nie trikrát.
+Cestovali ako skupina: pán Cardesa so svojím komorníkom (Lesurer) a slúžka jeho matky (Anna Ward).
 
 ## Krok 5 – Co prozradí jména?
 

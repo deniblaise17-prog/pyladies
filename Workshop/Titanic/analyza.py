@@ -82,3 +82,35 @@ def najmladsi_pasazier(riadky):
         return None
     return min(riadky_s_vekom, key=lambda x: x["Age"])
 
+#KROK 4:
+#Funkcia filtruj vyberie zo zoznamu pasažierov len tých, ktoré spĺňajú danú podmienku.
+#Dostane zoznam, názov stĺpca a hodnotu. Prejde pasažierov po jednom, a ak má niekto v danom stĺpci presne tú hodnotu, zaradí ho do nového
+#zoznamu.
+#Pôvodný zoznam ostane nezmenený, a ak nikto nevyhovuje, vráti prázdny zoznam.
+
+def filtruj(pasazieri, stlpec, hodnota):
+    return [riadok for riadok in pasazieri if riadok[stlpec] == hodnota]
+
+#Parametre sú údaje, ktoré fukcii zadáme pri zavolaní:
+#pasazieri - zoznam, z ktorého sa vyberajú pasažieri. Každý pasažier je slovník s údajmi ako meno, pohlavie, trieda, či vek
+#stĺpec - názov údaju, podľa ktorého sa filtruje. Napríklad "Sex" alebo "Pclass"
+#hodnota - to, čo v stĺpci hľadáme, napr. "female" alebo 3.
+
+#filtruj (pasazieri, "Pclass", 3) vráti zoznam všetkých pasažierov v  3.triede
+
+
+#Funkcia vráti priemernú cenu lístkov v danom zozname pasažierov.
+#Ak by neboli dané ceny lístkov, vráti 0.
+def priemerna_cena_listkov(pasazieri):
+    ceny = [riadok["Fare"] for riadok in pasazieri if riadok["Fare"] is not None]
+    if not ceny:
+        return 0
+    return sum(ceny) / len(ceny)
+
+#Funkcia vráti najvyššiu cenu lístku.
+#Ak by neboli dané ceny lístkov, vráti 0.
+def najvyssia_cena_listka(pasazieri):
+    ceny = [riadok["Fare"] for riadok in pasazieri if riadok["Fare"] is not None]
+    if not ceny:
+        return 0
+    return max(ceny)

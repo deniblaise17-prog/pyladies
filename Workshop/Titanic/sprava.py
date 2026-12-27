@@ -51,3 +51,20 @@ print(f"Počet pasažierov bez známeho veku: {len([p for p in pasazieri if p['A
 print(f"Priemerný vek: {analyza.priemerny_vek_pasazierov(pasazieri):.1f}")
 print(f"Najstarší pasažier: {analyza.najstarsi_pasazier(pasazieri)['Name']} ({analyza.najstarsi_pasazier(pasazieri)['Age']} rokov)")
 print(f"Najmladší pasažier: {analyza.najmladsi_pasazier(pasazieri)['Name']} ({analyza.najmladsi_pasazier(pasazieri)['Age']} rokov)")
+
+#KROK 4:
+#Vypíš priemernú cenu lístku v každej triede.
+for trieda in [1, 2, 3]:
+    pasazieri_v_triede = analyza.filtruj(pasazieri, "Pclass", trieda)
+    priemerna_cena = analyza.priemerna_cena_listkov(pasazieri_v_triede)
+    print(f"Priemerná cena lístku v {trieda}. triede: {priemerna_cena:.2f} £")
+
+#Vypíš najvyššiu cenu a mená tých, ktorí ju zaplatili. Pomôže ti "filtruj" podľa stĺpca "Fare". V každom prípade vypíš i číslo lístku zo stĺpca "Ticket".
+najdrahsi_listok = analyza.najvyssia_cena_listka(pasazieri)
+pasazieri_s_najdrahsim_listkom = analyza.filtruj(pasazieri, "Fare", najdrahsi_listok)
+for pasazier in pasazieri_s_najdrahsim_listkom:
+    print(f"Pasažier: {pasazier['Name']}, Cena: {pasazier['Fare']:.2f} £, Číslo lístku: {pasazier['Ticket']}")
+
+#Vypíš, koľko ľudí má cenu lístku 0.
+pasazieri_s_cenou_0 = analyza.filtruj(pasazieri, "Fare", 0)
+print(f"Počet pasažierov s cenou lístku 0: {len(pasazieri_s_cenou_0)}")

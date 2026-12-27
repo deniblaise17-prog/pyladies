@@ -68,3 +68,24 @@ def test_nejstarsi():
 
 def test_nejmladsi():
     assert analyza.najmladsi_pasazier(ukazka())["Name"] == "Svoboda, Master. Petr"
+    
+#KROK 4:
+def test_filtruj_podla_textu():
+    assert len(analyza.filtruj(ukazka(), "Sex", "female")) == 2
+
+def test_priemerna_cena_prazdneho_zoznamu():
+    assert analyza.priemerna_cena_listkov([]) == 0
+
+def test_filtruj_podle_cisla():
+    assert len(analyza.filtruj(ukazka(), "Pclass", 3)) == 3
+
+def test_priemerna_cena_listkov():
+    assert analyza.priemerna_cena_listkov(ukazka()) == 36.0
+
+def test_najvyssia_cena_listka():
+    assert analyza.najvyssia_cena_listka(ukazka()) == 80.0
+
+#Vlastný test:
+#Test overuje, čo sa stane, ak filtru nikto nevyhovuje
+def test_filtruj_nikto_nevyhovuje():
+    assert len(analyza.filtruj(ukazka(), "Sex", "nonexistent")) == 0

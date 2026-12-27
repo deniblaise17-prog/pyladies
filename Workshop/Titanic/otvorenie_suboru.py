@@ -29,5 +29,15 @@ with open(SUBOR, encoding="utf-8") as f: #SUBOR je cesta k dátam a je pripraven
 #vek najstaršieho pasažiera: ??
 #vek najmladšieho pasažiera:
 
+#KROK 4:
+#Titanic bol rozdelený 3 triedy a lístok na každú mal inú cenu.
+#Spočítame priemerné ceny lístkov v jednotlivých triedach:
+#1. tr.:  ??.? £
+#2. tr.:  ??.? £
+#3. tr.:  ??.? £
+#Cena najdrahšieho lístka: ???.? £
+#Počet pasažierov cestujúcich zadarmo: ?? ľudí
+
+
 
 
