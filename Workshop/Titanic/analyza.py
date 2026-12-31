@@ -114,3 +114,96 @@ def najvyssia_cena_listka(pasazieri):
     if not ceny:
         return 0
     return max(ceny)
+
+#KROK 5.:
+#Napíš funkciu, ktorá vráti titul, teda text mezi čiarkou a bodkou.
+def titul(meno):
+    if "," not in meno or "." not in meno:
+        return ""
+    
+    po_ciarke = meno.split (",") [1]
+    pred_bodkou = po_ciarke.split (".") [0]
+    return pred_bodkou.strip()
+
+#napr. pre meno "Braund, Mr. Owen Harris":
+# "split (",") [1]" vezme časť za čiarkou: "Mr. Owen Harris"
+# "split (".") [0]" vezme časť pred bodkou: "Mr"
+# "strip ()" odstráni medzeru "Mr"
+
+#Napíš funkciu, ktorá vráti prvné slovo za bodkou, bez úvodzoviek a zátvoriek.
+#Ak za bodkou nič nie je, vrátí "".
+
+#Funkcia dostane celé meno a vyberie si z neho krstné meno, teda prvé slovo za bodku.
+#napr. pre meno "Braund, Mr. Owen Harris":
+# "meno.split(".",1)" rozstrihne text pri prvej bodke na 2 časti: ["Braund, Mr", "Owen Harris"].
+# Číslo "1" znamená "strihaj len raz".
+# "if len(casti)<2" je kontrola, či tam vôbec bodka bola. Ak nie, zoznam má len jednu časť a funkcia vráti "".
+
+def krstne_meno(meno):
+    casti = meno.split(".", 1) 
+    if len(casti)<2: 
+        return ""
+    
+    text = casti[1].replace('"', "").replace("(","").replace(")","")
+    slova = text.split() 
+    
+    if not slova: 
+        return ""
+    return slova [0]
+    
+    
+#Funkcia dostane celé meno a vyberie si z neho krstné meno, teda prvé slovo za bodku.
+#napr. pre meno "Braund, Mr. Owen Harris":
+# "meno.split(".",1)" rozstrihne text pri prvej bodke na 2 časti: ["Braund, Mr", "Owen Harris"].
+# Číslo "1" znamená "strihaj len raz".
+# "if len(casti)<2" je kontrola, či tam vôbec bodka bola. Ak nie, zoznam má len jednu časť a funkcia vráti "".
+
+# "casti[1]" je časť za bodkou (počítame od nuly).
+# Tri "replace" z nej vymažú úvodzovky a zátvorky tak, že ich nahradia ničím.
+# "test.split()" rozdelí zvyšok na slová " ["Owen", "Harris"] "    
+
+# "if not slova" znamená "ak je zoznam prázdny", napr. pri "Brown, Mr.". Vtedy vráti "".
+# "return.slova[0]" vráti prvé slovo: "Owen"
+# Príkaz "return" funkciu hneď ukončí. Preto, ak sa splní niektorá z kontrol, zvyšok kódu sa už nevykoná.    
+
+#Funkcia každému pasažierovi pridá stĺpce: "Titul" a "Krstné meno"; nič nevracia.
+def ziskaj_titul (meno):
+    if "," not in meno or "." not in meno:
+        return ""
+    return meno.split(",")[1].split(".")[0].strip()
+    
+def pridaj_mena(pasažieri):
+    for pasazier in pasazieri:
+        meno = pasazier ["Name"]
+        pasazier["Titul"] = ziskaj_titul(meno)
+        pasazier["Krstné meno"] = krstne_meno(meno)
+
+#Funkcia "ziskaj_titul(meno)" vyberie titul, napr. z "Braund, Mr. Owen Harris":
+# - ak v mene chýba čiarka alebo bodka, vráti ""
+# - "split(",") [1]" vezne časť slova za čiarkou
+# - "split(",") [0]" vezme časť slova pred bodkou: "Mr."
+# - "strip()" ostráni medzeru "Mr."
+
+#Funkcia "pridaj_mena(pasazieri)" prejde pasažierov po jednom. Každému prečíta meno a pridá 2 nové údaje:
+# "Titul" ("Mr") a "Krstne meno ("Owen")". Nič nevracia, iba doplní pôvodné údaje do zoznamu.
+
+#Funkcia vráti slovník, kde kľúče sú hodnoty zo stĺpca a hodnoty udávajú, koľko pasažierov ich má.
+def pocty(pasazieri, stlpec):
+    vysledok = {}
+    for pasazier in pasazieri:
+        hodnota = pasazier [stlpec]
+        if hodnota not in vysledok:
+            vysledok[hodnota] = 0
+        vysledok [hodnota] += 1
+    return vysledok
+
+#Funkcia pridaj_mena pridá pasažierom z ukazka() oba stĺpce. Aký titul má prvý z nich?
+def pridaj_mena(pasazieri):
+    for pasazier in pasazieri:
+        pasazier["Titul"] = titul(pasazier["Name"])
+        pasazier["Krstne meno"] = krstne_meno(pasazier["Name"])
+
+    
+
+
+

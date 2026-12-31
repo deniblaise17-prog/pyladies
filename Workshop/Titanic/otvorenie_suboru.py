@@ -38,6 +38,18 @@ with open(SUBOR, encoding="utf-8") as f: #SUBOR je cesta k dátam a je pripraven
 #Cena najdrahšieho lístka: ???.? £
 #Počet pasažierov cestujúcich zadarmo: ?? ľudí
 
+#KROK 5:
+#Zisti ako sa pasažieri volali a kým boli. Mená v súbore majú pevný tvar: "Priezvisko, Titul., krstné meno". 
+#Tituly:
+  #Mr: ???
+  #Mrs: ???
+  
+#Najčastejšie mužské mená:
+  #?????: ??
+
+
+
+
 
 
 

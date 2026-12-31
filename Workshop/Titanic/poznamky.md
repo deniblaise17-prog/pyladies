@@ -48,7 +48,7 @@ Co z grafu vidět není:
 
 ## Krok 11 – Průzkumník
 
-Kterým řádkům u titulů věřím a kterým ne:
+Kterým řádkům u titulů věřím a kterým ne:S
 Podle čeho to poznám:
 
 ## Krok 12 – Moje otázka

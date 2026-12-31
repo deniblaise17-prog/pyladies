@@ -68,3 +68,37 @@ for pasazier in pasazieri_s_najdrahsim_listkom:
 #Vypíš, koľko ľudí má cenu lístku 0.
 pasazieri_s_cenou_0 = analyza.filtruj(pasazieri, "Fare", 0)
 print(f"Počet pasažierov s cenou lístku 0: {len(pasazieri_s_cenou_0)}")
+
+#KROK 5:
+#Vypíš funkciu titul:
+print(analyza.titul("Braund, Mr. Owen Harris"))
+
+print(analyza.krstne_meno("Braund, Mr. Owen Harris")) #Owen
+print(analyza.krstne_meno('Smith, Mrs. ("Marry Ann")')) #Marry
+print(analyza.krstne_meno("Brown, Mr. ")) #prázdny reťazec
+
+skuska = [{"Sex": "male"}, {"Sex": "female"}, {}]
+#Riadok vytvára malý skúšobný zoznam s 3 položkami:
+# {"Sex": "male"} je slovník, v ktorom má kľúč "Sex" hodnotu "male" 
+# {"Sex": "female"} je slovník, v ktorom má kľúč "Sex" hodnotu "female"
+# {} je prázdny slovník na overenie, či funkcia zvládne chýbajúci údaj
+
+#Vypíš všetky tituly a u každého označ, koľko ľudí ho má.
+analyza.pridaj_mena(pasazieri)
+pocty_titulov = analyza.pocty(pasazieri, "Titul")
+
+for titul, pocet in pocty_titulov.items():
+    print (f"{titul}:{pocet}")
+
+# "pridaj_mena" doplní každému pasažierovi "Titul"
+# "pocty" spočíta, koľkokrát sa každý titul opakuje a vráti slovník
+# Cyklus "for" vypíše každý titul a počet ľidí, koľkí ho majú, napr.: Mr: ...
+
+# Funkcia vyberie len mužov. Vypíš krstne mená, ktoré má aspoň 10 mužov, a u každého z nich vypíš ich počet.
+muzi = analyza.filtruj(pasazieri, "Sex", "male")
+pocty_mien = analyza.pocty (muzi, "Krstne meno")
+
+for meno, pocet in pocty_mien.items():
+    if meno != "" and pocet >= 10:
+        print (f"{meno}: {pocet}")
+#"items()" ti udáva dvojice meno a počet a "if" vyberie len neprázdne mená s počtom aspoň 10

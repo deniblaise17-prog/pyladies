@@ -89,3 +89,27 @@ def test_najvyssia_cena_listka():
 #Test overuje, čo sa stane, ak filtru nikto nevyhovuje
 def test_filtruj_nikto_nevyhovuje():
     assert len(analyza.filtruj(ukazka(), "Sex", "nonexistent")) == 0
+    
+#KROK 5:
+def test_titul():
+    assert analyza.titul("Braund, Mr. Owen Harris") == "Mr"
+    assert analyza.titul("Rothes, the Countess. of (Lucy Noel Martha Dyer-Edwards)") == "the Countess"
+
+def test_krstne_meno():
+    assert analyza.krstne_meno("Braund, Mr. Owen Harris") == "Owen"
+    assert analyza.krstne_meno('Navratil, Mr. Michel ("Louis M Hoffman")') == "Michel"
+
+def test_krstne_meno_v_zatvorke():
+    assert analyza.krstne_meno("Duff Gordon, Lady. (Lucille Christiana Sutherland)") == "Lucille"
+
+def test_pocty():
+    assert analyza.pocty(ukazka(), "Sex") == {"female" : 2, "male" :3}
+
+#Skontroluj, že pridaj_mena pridá pasažierom z ukazka() oba stĺpce. Aký titul má prvý z nich?
+def test_pridaj_mena():
+    pasazieri = ukazka()
+    analyza.pridaj_mena(pasazieri)
+    for pasazier in pasazieri:
+        assert "Titul" in pasazier
+        assert "Krstne meno" in pasazier
+    assert pasazieri [0] ["Titul"] == "Mrs"
