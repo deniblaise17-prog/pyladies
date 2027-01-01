@@ -9,6 +9,8 @@
 
 import analyza
 
+import pytest
+
 
 def test_subor_s_datami_existuje():
     # Tento test prejde hneď. Ak je zelený, testy ti funguj.
@@ -113,3 +115,24 @@ def test_pridaj_mena():
         assert "Titul" in pasazier
         assert "Krstne meno" in pasazier
     assert pasazieri [0] ["Titul"] == "Mrs"
+
+#KROK 6:
+#Prežili 3 z 5 pasažierov (Anna, Petr a Eva) -> miera prežitia je 60%
+def test_pocet_prezivsich():
+    assert analyza.pocet_prezivsich(ukazka()) == 3
+
+def test_miera_prezitia():
+    assert analyza.miera_prezitia(ukazka()) == 60
+
+def test_miera_prezitia_prazdneho_zoznamu():
+    assert analyza.miera_prezitia([]) == 0 # [] značí prázdny zoznam
+
+#Vlastný test: Aká je miera prežita mužov z ukazka()?
+#Vyjde 100 / 3, teda číslo s nekonečne mnoho desetinnými miestami.
+#Desatinné čísla sa v počítači ukladají nepresne, preto ich porovnávaj cez pytest.approx.
+#Hore v súboru k tomu pridaj "import pytest"
+
+def test_miera_prezitia_muzov():
+    muzi = [p for p in ukazka() if p ["Sex"] == "male"] #zober každého pasažiera "p" z ukážky, ktorý je muž
+    assert analyza.miera_prezitia(muzi) == pytest.approx(100/3) 
+    # "pytest.approx" dovolí drobnú nepresnosť desatinných čísel, takže 33,333... sa porovnáva správne

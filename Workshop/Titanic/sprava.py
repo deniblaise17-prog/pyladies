@@ -102,3 +102,24 @@ for meno, pocet in pocty_mien.items():
     if meno != "" and pocet >= 10:
         print (f"{meno}: {pocet}")
 #"items()" ti udáva dvojice meno a počet a "if" vyberie len neprázdne mená s počtom aspoň 10
+
+#KROK 6:
+#Vypíš, koľko ľudí prežilo a aká je to percentuálna časť.
+print (f"Počet ľudí, ktorí prežili: {analyza.pocet_prezivsich(pasazieri)}")
+print(f"Miera prežitia: {analyza.miera_prezitia(pasazieri): .0f} %")
+
+#Vypíš percento preživších žien, mužov a ľudí z každj triedy.
+zeny = [p for p in pasazieri if p["Sex"] == "female"]
+muzi = [p for p in pasazieri if p["Sex"] == "male"]
+
+print (f"ženy: {analyza.miera_prezitia(zeny): .0f} %")
+print (f"muži: {analyza.miera_prezitia(muzi): .0f} %")
+
+for trieda in ["1", "2", "3"]:
+    skupina = [p for p in pasazieri if str(p["Pclass"]) == trieda]
+    print (f"{trieda}. trieda: {analyza.miera_prezitia(skupina): .0f} %")
+
+
+
+
+

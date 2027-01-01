@@ -203,6 +203,26 @@ def pridaj_mena(pasazieri):
         pasazier["Titul"] = titul(pasazier["Name"])
         pasazier["Krstne meno"] = krstne_meno(pasazier["Name"])
 
+#KROK 6:
+#Funkcia vráti počet přeživších.
+def pocet_prezivsich(pasazieri):
+    pocet = 0
+    for pasazier in pasazieri:
+        if pasazier ["Survived"] in (1, "1"):
+            pocet += 1
+    return pocet
+
+#Funkcia začne na 0 a pri každom pasažierovi, ktorý prežil ("Survived" má hodnotu "1") sa pričíta jeden pasažier.
+#"str()" zabezpečí, že program bude fungovať bez ohľadu na to, či je hodnota uložená ako test "1" alebo ako číslo 1
+
+#Funkcia vypočíta percento preživších cestujúcich.
+#Pro prázdny zoznam vráti 0.
+def miera_prezitia(pasazieri):
+    if len (pasazieri) == 0:
+        return 0 #riadky vyriešia problém s prázdnym zoznamom
+    return pocet_prezivsich(pasazieri)/len(pasazieri) * 100
+    
+
     
 
 
